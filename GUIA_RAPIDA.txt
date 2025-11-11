@@ -1,0 +1,268 @@
+# GUÍA: CÓMO INSTALAR, USAR Y SUBIR A GITHUB
+
+## 🚀 INSTALACIÓN RÁPIDA (3 PASOS)
+
+### PASO 1: Instalar Python (si no lo tienes)
+- Ve a: https://www.python.org/downloads/
+- Descarga Python 3.11 o 3.12
+- ⚠️ IMPORTANTE: Marca "Add Python to PATH" durante instalación
+- Reinicia tu computadora después
+
+### PASO 2: Descargar los Archivos
+1. Descarga todos los archivos del proyecto:
+   - turbine_simulator_gui.py
+   - optimize_turbine.py
+   - requirements.txt
+   - README.md
+2. Colócalos en una carpeta, ej: C:\simulador-turbina
+
+### PASO 3: Crear Entorno Virtual e Instalar Dependencias
+
+Abre PowerShell y ejecuta:
+
+```powershell
+# Navega a la carpeta
+cd "C:\simulador-turbina"
+
+# Crea el entorno virtual
+python -m venv .venv
+
+# Activa el entorno
+.\.venv\Scripts\Activate.ps1
+
+# Si hay error de permisos, ejecuta primero:
+# Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Actualiza pip e instala dependencias
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+# Listo! Ahora puedes ejecutar:
+python .\turbine_simulator_gui.py
+```
+
+---
+
+## 🎮 CÓMO USAR EL SIMULADOR
+
+Una vez que se abre la ventana:
+
+### Controls (Panel Izquierdo):
+1. **Desliza Q y H** para cambiar parámetros en tiempo real
+2. **Ve los valores óptimos** (Radio, Ángulo, Eficiencia) actualizarse automáticamente
+3. **Personaliza rangos** en los campos de entrada si quieres
+4. **Haz clic "Recalcular"** para forzar actualización
+5. **Haz clic "Reiniciar"** para nueva pestaña + reset de valores
+6. **Haz clic "💾 Guardar Gráfico como PNG"** para exportar imagen
+
+### Gráfico (Panel Derecho):
+- Mapa de calor mostrando eficiencia para cada R, β
+- Estrella roja = punto óptimo
+- Pestañas para navegar entre escenarios
+
+### Ejemplo de Flujo:
+```
+1. Abre: python .\turbine_simulator_gui.py
+2. Desliza Q → 3.0 m³/s
+3. Desliza H → 15.0 m
+4. Observa cómo cambia el gráfico
+5. Cambia Radio: mín=0.5, máx=2.5
+6. Cambia Ángulo: mín=15, máx=50
+7. Haz clic "Recalcular"
+8. Haz clic "💾 Guardar Gráfico como PNG"
+9. Elige donde guardar → archivo PNG se crea
+10. Haz clic "Reiniciar" para nueva pestaña
+```
+
+---
+
+## 📤 CÓMO SUBIR A GITHUB (Opción Manual sin Git)
+
+### Opción A: Directamente desde GitHub Web
+
+1. Ve a tu repositorio: https://github.com/dimo21-ctrl/Simulador-de-optimizador-del-dise-o-de-turbinas-hidroelectricas
+
+2. Haz clic en "Add file" → "Upload files"
+
+3. Sube estos archivos:
+   - turbine_simulator_gui.py
+   - optimize_turbine.py
+   - requirements.txt
+   - README.md
+   - INSTALACION_Y_USO.md (si lo creaste)
+
+4. En el mensaje de commit escribe: "Agregar simulador interactivo v1.0"
+
+5. Haz clic "Commit changes"
+
+### Opción B: Con Git (Si lo instalas después)
+
+1. Descarga Git desde: https://git-scm.com/download/win
+2. Instálalo (marca "Add to PATH")
+3. Abre PowerShell nueva y ejecuta:
+
+```powershell
+cd "C:\simulador-turbina"
+
+git init
+git add .
+git commit -m "Inicial: Simulador de turbina hidroeléctrica v1.0"
+git remote add origin https://github.com/dimo21-ctrl/Simulador-de-optimizador-del-dise-o-de-turbinas-hidroelectricas.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+## 📂 ESTRUCTURA DE CARPETAS (RECOMENDADA)
+
+```
+C:\simulador-turbina\
+│
+├── turbine_simulator_gui.py          ← MAIN (Ejecuta esto!)
+├── optimize_turbine.py               ← Script CLI (opcional)
+├── requirements.txt                  ← Dependencias
+├── README.md                         ← Descripción
+├── INSTALACION_Y_USO.md             ← Guía detallada
+│
+├── .venv\                           ← Crea automáticamente
+│   ├── Scripts\
+│   ├── Lib\
+│   └── ...
+│
+└── imagenes\                        ← (Opcional) Para guardar PNG
+    └── (gráficos exportados aquí)
+```
+
+---
+
+## ✅ CHECKLIST DE INSTALACIÓN
+
+- [ ] Python 3.10+ instalado y en PATH
+- [ ] Archivos descargados en una carpeta
+- [ ] Entorno virtual creado (.venv)
+- [ ] Entorno activado (.venv\Scripts\Activate.ps1)
+- [ ] Dependencias instaladas (pip install -r requirements.txt)
+- [ ] Probado: python .\turbine_simulator_gui.py
+- [ ] Simulador abierto sin errores
+- [ ] Archivos listos para subir a GitHub
+
+---
+
+## 🆘 PROBLEMAS COMUNES Y SOLUCIONES
+
+### Problema: "Python no se reconoce"
+```powershell
+# Solución: Reinstala Python marcando "Add to PATH"
+# O usa la ruta completa:
+C:\Users\IFER-14\AppData\Local\Programs\Python\Python311\python.exe .\turbine_simulator_gui.py
+```
+
+### Problema: "No module named 'numpy'"
+```powershell
+# Asegúrate que el venv está activado (deberías ver (.venv) al inicio)
+.\.venv\Scripts\Activate.ps1
+# Luego instala:
+pip install -r requirements.txt
+```
+
+### Problema: "Permission denied" al activar venv
+```powershell
+# Ejecuta:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+# Escribe 'Y' cuando pida confirmación
+# Luego intenta activar de nuevo
+```
+
+### Problema: La GUI no aparece
+- Busca la ventana en la barra de tareas
+- O presiona Alt+Tab para cambiar ventanas
+- Si sigue sin aparecer, abre PowerShell nueva y ejecuta de nuevo
+
+### Problema: El gráfico se cuelga
+- Es normal si cambias rangos rápidamente
+- Espera unos segundos a que termine el cálculo
+- Haz clic "Recalcular" si se atasca completamente
+
+---
+
+## 📊 ARCHIVOS QUE SE GENERAN
+
+Cuando usas el simulador, puede crear:
+
+### turbine_simulator_gui.py
+- **Archivo PNG** (cuando haces clic "💾 Guardar Gráfico")
+  - Nombrado: turbina_Q2.50_H12.00.png (ejemplo)
+  - Guardado donde tú elijas
+
+### optimize_turbine.py (CLI)
+- **eficiencia_surface.png** — Gráfico de superficie (automático)
+- **opt_results.csv** — Resultados tabulados (solo si usas --save-csv)
+
+---
+
+## 🔗 COMANDOS RÁPIDOS (COPIAR Y PEGAR)
+
+```powershell
+# Navegar a la carpeta
+cd "C:\simulador-turbina"
+
+# Crear venv
+python -m venv .venv
+
+# Activar venv
+.\.venv\Scripts\Activate.ps1
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Ejecutar simulador
+python .\turbine_simulator_gui.py
+
+# Ejecutar script CLI
+python .\optimize_turbine.py --Q 2.5 --H 12.0 --save-csv
+```
+
+---
+
+## 📝 PARÁMETROS DE ENTRADA
+
+| Parámetro | Rango | Descripción |
+|-----------|-------|-------------|
+| Q (Caudal) | 0.5 - 5.0 m³/s | Flujo volumétrico del agua |
+| H (Altura) | 5 - 25 m | Altura neta o salto |
+| R Min | 0.05 - 10 m | Radio mínimo de la turbina |
+| R Max | 0.05 - 10 m | Radio máximo de la turbina |
+| β Min | 5° - 75° | Ángulo mínimo de palas |
+| β Max | 5° - 75° | Ángulo máximo de palas |
+
+**Nota**: Los valores por defecto están optimizados para la mayoría de casos.
+
+---
+
+## 🎯 PRÓXIMOS PASOS (DESPUÉS DE INSTALAR)
+
+1. ✅ Abre el simulador y juega con los parámetros
+2. ✅ Guarda varios gráficos con diferentes configuraciones
+3. ✅ Sube los archivos a GitHub (opción A o B arriba)
+4. ✅ Comparte el enlace con otros
+5. ✅ Lee el README.md para más detalles técnicos
+
+---
+
+## 📚 RECURSOS ÚTILES
+
+- Python: https://www.python.org/
+- Git: https://git-scm.com/
+- GitHub: https://github.com/
+- NumPy: https://numpy.org/
+- SciPy: https://scipy.org/
+- Matplotlib: https://matplotlib.org/
+- Tkinter: https://docs.python.org/3/library/tkinter.html
+
+---
+
+**¡Listo! Sigue estos pasos y tendrás el simulador funcionando en minutos.**
+
+**Versión:** 1.0  
+**Última actualización:** Noviembre 10, 2025
